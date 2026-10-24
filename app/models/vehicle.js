@@ -1,10 +1,11 @@
-var mongoose = require('mongoose');
-var Schema = mongoose.Schema;
+const mongoose = require('mongoose');
 
-var VehicleSchema = new Schema({
-    make : String,
-    model : String,
-    color : String
+const vehicleSchema = new mongoose.Schema({
+  make: { type: String, required: true, trim: true, maxlength: 50 },
+  model: { type: String, required: true, trim: true, maxlength: 50 },
+  color: { type: String, trim: true, lowercase: true, maxlength: 30 },
 });
 
-module.exports = mongoose.model('Vehicle',VehicleSchema);
+vehicleSchema.statics.fields = ['make', 'model', 'color'];
+
+module.exports = mongoose.models.Vehicle || mongoose.model('Vehicle', vehicleSchema);
